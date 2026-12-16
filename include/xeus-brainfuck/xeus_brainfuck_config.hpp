@@ -27,10 +27,14 @@
                                   XEUS_BRAINFUCK_CONCATENATE(.,XEUS_BRAINFUCK_VERSION_PATCH)))))
 
 #ifdef _WIN32
-    #ifdef XEUS_BRAINFUCK_EXPORTS
-        #define XEUS_BRAINFUCK_API __declspec(dllexport)
+    #ifdef XEUS_BRAINFUCK_STATIC_LIB
+        #define XEUS_BRAINFUCK_API
     #else
-        #define XEUS_BRAINFUCK_API __declspec(dllimport)
+        #ifdef XEUS_BRAINFUCK_EXPORTS
+            #define XEUS_BRAINFUCK_API __declspec(dllexport)
+        #else
+            #define XEUS_BRAINFUCK_API __declspec(dllimport)
+        #endif
     #endif
 #else
     #define XEUS_BRAINFUCK_API

@@ -164,7 +164,6 @@ macro(xeus_brainfuck_set_kernel_options target_name)
         find_package(Threads)
         target_link_libraries(${target_name} PRIVATE ${CMAKE_THREAD_LIBS_INIT})
     endif()
-    
 endmacro()
 
 # Common macro for shared and static library
@@ -198,6 +197,7 @@ macro(xeus_brainfuck_create_target target_name linkage output_name)
         set(XEUS_BRAINFUCK_XEUS_TARGET xeus)
     else ()
         set(XEUS_BRAINFUCK_XEUS_TARGET xeus-static)
+        target_compile_definitions(${target_name} PUBLIC "XEUS_BRAINFUCK_STATIC_LIB")
     endif ()
 
     target_link_libraries(${target_name} PUBLIC ${XEUS_BRAINFUCK_XEUS_TARGET})
